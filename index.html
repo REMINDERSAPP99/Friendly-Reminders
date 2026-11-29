@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Friendly Reminders">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmQ4MWRjMWEwLWViZTAtNGE1Yy1iNzNlLTMwYzlmMzQ0ZTA5MgAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoZuT4Y0NLudqnjaz02y035wAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6YjBkNDQ0MDAtMjYyYy00M2E1LWIwM2EtNGIyZDliNDM4Mzk3bHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaHTBsymoU8/YdrQHxlK3IwoAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIPIiGed6QRX1duzPYK4yP0xmrlLZsiW3GMCmbDcApQuzpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2jRLZ72i86Frruc1+3EBRY8AAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggRt4Fks4+TETb1Zvx/l4JZTXPvn8Jv3uSMvS2aQsjM2VkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpkODFkYzFhMC1lYmUwLTRhNWMtYjczZS0zMGM5ZjM0NGUwOTIvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpjYzgxYjQ4Ni1mZTJiLTRkZGUtODU0My04YjljMzBhZTEyMjhyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg8iIZ53pBFfV27M9grjI/TGauUtmyJbcYwKZsNwClC7OiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIHocnZH7eHP2j3jslgADqFO6x8bmQJLKsuy/CEQU9yvJomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYID8NrJ8vVEeu2fujaSxiqUCfWBUL5HcirbX9ick6g7LzdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">
+<title>Friendly Reminders</title>
+<style>
+:root{--bg:#fdfbf6;--ink:#1d1d1f;--muted:#4f4f54;--blue:#1f5fa8;--green:#2e7d32;--red:#b3261e;--line:#b9b19f;}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:-apple-system,"Segoe UI",Arial,sans-serif;font-size:22px;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-text-size-adjust:100%}
+header{background:var(--blue);color:#fff;padding:18px 20px 16px;text-align:center;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+header h1{margin:0;font-size:32px}
+#dateLine{font-size:24px;margin-top:6px;font-weight:600}
+main{padding:12px 16px 170px;max-width:900px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--blue);display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;min-height:70px;font-size:21px;font-weight:700;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:14px;cursor:pointer;font-family:inherit}
+nav button.on{background:var(--blue);color:#fff}
+h2{font-size:30px;margin:20px 0 12px}
+.sec-title{font-size:26px;font-weight:700;color:var(--blue);margin:24px 0 8px}
+.card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h3{margin:0 0 6px;font-size:28px}
+.meta{color:var(--muted);font-size:21px}
+.overdue{color:var(--red);font-weight:700}
+.due{color:var(--blue);font-weight:700}
+.empty{font-size:24px;color:var(--muted);padding:18px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.big{min-height:68px;min-width:150px;font-size:23px;font-weight:700;border-radius:14px;border:2px solid var(--blue);background:#fff;color:var(--blue);padding:10px 16px;cursor:pointer;flex:1;font-family:inherit}
+.big.primary{background:var(--green);border-color:var(--green);color:#fff}
+.big.blue{background:var(--blue);color:#fff}
+.big.warn{border-color:var(--red);color:var(--red)}
+.section{background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+label{display:block;font-size:23px;font-weight:700;margin:18px 0 6px}
+input,select,textarea{width:100%;font-size:23px;padding:14px;border:2px solid #6f685c;border-radius:12px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{min-height:110px}
+select:disabled{background:#eee}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:20px;padding:22px;max-width:720px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;left:12px;right:12px;bottom:118px;background:#222;color:#fff;padding:14px 16px;border-radius:14px;display:none;font-size:21px;z-index:60;align-items:center;justify-content:space-between;gap:12px}
+.toast.open{display:flex}
+.toast button{font-size:20px;font-weight:700;background:#fff;color:#222;border:none;border-radius:10px;padding:10px 16px;min-height:52px;font-family:inherit}
+</style>
+</head>
+<body>
+<header><h1>Friendly Reminders</h1><div id="dateLine"></div></header>
+<main id="main"></main>
+
+<nav>
+  <button data-v="today">Today</button>
+  <button data-v="coming">Coming Up</button>
+  <button data-v="birthdays">Birthdays</button>
+  <button data-v="add">Add</button>
+  <button data-v="settings">Settings</button>
+</nav>
+
+<div class="modal" id="launchModal"><div class="box">
+  <h2 id="launchHead" style="margin-top:0">Good day!</h2>
+  <div class="meta" style="margin-bottom:12px">Here is what needs your attention:</div>
+  <div id="launchList"></div>
+  <div class="btnrow">
+    <button class="big" onclick="closeModal('launchModal')">Dismiss</button>
+    <button class="big primary" onclick="closeModal('launchModal');setView('today')">Continue</button>
+  </div>
+</div></div>
+
+<div class="modal" id="snoozeModal"><div class="box">
+  <h2 style="margin-top:0">Remind me again:</h2>
+  <div class="btnrow" style="flex-direction:column">
+    <button class="big blue" onclick="snooze('hour')">In 1 hour</button>
+    <button class="big blue" onclick="snooze('morning')">Tomorrow morning (8 AM)</button>
+    <button class="big" onclick="closeModal('snoozeModal')">Cancel</button>
+  </div>
+</div></div>
+
+<input type="file" id="copyFile" accept=".json,application/json" style="display:none">
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" style="display:none">Undo</button></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='friendlyReminders.v1';
+let S={reminders:[],categories:['Appointments','Birthdays','Maintenance','Medication'],lastCopy:''};
+let lastLaunch=0;
+let view='today', editingId=null, snoozeId=null, lastDeleted=null, toastTimer=null;
+
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const todayStr=()=>ymd(new Date());
+const parseYMD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const daysBetween=(a,b)=>Math.round((parseYMD(b)-parseYMD(a))/86400000);
+const addDays=(s,n)=>{const d=parseYMD(s);d.setDate(d.getDate()+n);return ymd(d);};
+const addMonths=(s,n)=>{const [y,m,dd]=s.split('-').map(Number);const t=new Date(y,m-1+n,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(Math.min(dd,last));};
+const birthdayIn=(dob,y)=>{const [,m,d]=dob.split('-').map(Number);const last=new Date(y,m,0).getDate();return y+'-'+p2(m)+'-'+p2(Math.min(d,last));};
+const nextBirthday=(dob,from)=>{let y=+from.slice(0,4);let c=birthdayIn(dob,y);if(daysBetween(from,c)<0)c=birthdayIn(dob,y+1);return c;};
+const longDate=s=>{const d=parseYMD(s);return DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();};
+const shortDate=s=>{const d=parseYMD(s);return MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate();};
+const fmtTime=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);return ((h%12)||12)+':'+p2(m)+(h<12?' AM':' PM');};
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const repeatLabel=n=>!n?'One time':n===12?'Repeats yearly':n===1?'Repeats monthly':'Repeats every '+n+' months';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const byDate=(a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'');
+const sortedCats=()=>[...S.categories].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));
+const findR=id=>S.reminders.find(x=>x.id===id);
+
+// ---------- storage ----------
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const d=JSON.parse(raw); if(Array.isArray(d.reminders))S.reminders=d.reminders; if(Array.isArray(d.categories)&&d.categories.length)S.categories=d.categories; if(typeof d.lastCopy==='string')S.lastCopy=d.lastCopy;}
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem(KEY,JSON.stringify({reminders:S.reminders,categories:S.categories,lastCopy:S.lastCopy})); }
+  catch(e){ showToast('Could not save on this device. Please check Safari settings.'); }
+}
+
+// ---------- safety copy (save / load a file) ----------
+function markCopySaved(){ S.lastCopy=new Date().toISOString(); save(); if(view==='settings') render(); showToast('Copy saved.'); }
+async function saveCopy(){
+  const data={app:'FriendlyReminders',version:1,saved:new Date().toISOString(),reminders:S.reminders,categories:S.categories};
+  const text=JSON.stringify(data,null,2);
+  const name='Friendly_Reminders_copy_'+todayStr()+'.json';
+  try{
+    const file=new File([text],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Friendly Reminders copy'});
+      markCopySaved(); return;
+    }
+  }catch(e){ if(e&&e.name==='AbortError') return; }
+  try{
+    const blob=new Blob([text],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    markCopySaved();
+  }catch(e){ showToast('Could not save a copy on this device.'); }
+}
+function loadCopyText(text){
+  let d; try{ d=JSON.parse(text); }catch(e){ d=null; }
+  const good=d&&Array.isArray(d.reminders)&&Array.isArray(d.categories)&&
+    d.reminders.every(r=>r&&typeof r.id==='string'&&typeof r.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||''));
+  if(!good){ alert('That file is not a Friendly Reminders copy, so nothing was changed.'); return; }
+  const n=d.reminders.length, word=n===1?' reminder':' reminders';
+  if(!confirm('Replace everything on this device with the copy?\n\nThe copy has '+n+word+'. What is here now will be replaced.')) return;
+  const prev={reminders:S.reminders,categories:S.categories};
+  const cats=d.categories.filter(c=>typeof c==='string'&&c.trim());
+  S.reminders=d.reminders; S.categories=cats.length?cats:prev.categories;
+  S.reminders.forEach(r=>{ if(r.category&&!S.categories.includes(r.category)) S.categories.push(r.category); });
+  save(); render();
+  showToast('Copy loaded: '+n+word+'.','Undo',()=>{ S.reminders=prev.reminders; S.categories=prev.categories; save(); render(); });
+}
+$('copyFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>loadCopyText(String(rd.result));
+  rd.onerror=()=>alert('That file could not be read, so nothing was changed.');
+  rd.readAsText(f);
+});
+
+// ---------- which reminders are showing ----------
+const isHidden=r=>r.dismissedOn===todayStr()||(!!r.snoozeUntil&&new Date(r.snoozeUntil)>new Date());
+const dueToday=()=>S.reminders.filter(r=>daysBetween(todayStr(),r.date)<=0).sort(byDate);
+const dueTomorrow=()=>{const t=addDays(todayStr(),1);return S.reminders.filter(r=>r.date===t).sort(byDate);};
+
+// ---------- next date after Done ----------
+function nextDate(r){
+  const t=todayStr();
+  if(r.dob) return nextBirthday(r.dob,addDays(t,2));
+  if(r.category==='Birthdays'){ let nd=r.date; do{nd=addMonths(nd,12);}while(daysBetween(t,nd)<=1); return nd; }
+  return addMonths(t,r.repeat);
+}
+
+// ---------- actions ----------
+function markDone(id){
+  const r=findR(id); if(!r) return;
+  if(!r.repeat){ S.reminders=S.reminders.filter(x=>x.id!==id); save(); render(); showToast('Done. Well done!'); }
+  else { r.date=nextDate(r); r.dismissedOn=''; r.snoozeUntil=''; save(); render(); showToast('Done. Next one is set for '+shortDate(r.date)+'.'); }
+}
+function dismiss(id){ const r=findR(id); if(!r) return; r.dismissedOn=todayStr(); save(); render(); showToast('Hidden for today. It will show again tomorrow if not done.'); }
+function unhideAll(){ S.reminders.forEach(r=>{r.dismissedOn='';r.snoozeUntil='';}); save(); render(); }
+function openSnooze(id){ snoozeId=id; openModal('snoozeModal'); }
+function snooze(kind){
+  const r=findR(snoozeId); closeModal('snoozeModal'); if(!r) return;
+  if(kind==='hour'){ r.snoozeUntil=new Date(Date.now()+3600000).toISOString(); }
+  else { const d=new Date(); d.setDate(d.getDate()+1); d.setHours(8,0,0,0); r.snoozeUntil=d.toISOString(); }
+  save(); render(); showToast(kind==='hour'?'OK. I will remind you in one hour.':'OK. I will remind you tomorrow morning.');
+}
+function removeReminder(id){
+  const r=findR(id); if(!r) return;
+  if(!confirm('Delete "'+r.title+'"?')) return;
+  S.reminders=S.reminders.filter(x=>x.id!==id); lastDeleted=r; save(); render();
+  showToast('Reminder deleted.','Undo',()=>{ S.reminders.push(lastDeleted); lastDeleted=null; save(); render(); });
+}
+function readAloud(id){
+  const r=findR(id); if(!r||!('speechSynthesis' in window)) return;
+  const diff=daysBetween(todayStr(),r.date);
+  const when = diff<0 ? 'Overdue, it was due '+shortDate(r.date) : diff===0 ? 'Today' : 'On '+longDate(r.date);
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(r.title+'. '+when+(r.time?'. At '+fmtTime(r.time):'')+(r.notes?'. '+r.notes:''));
+  u.rate=0.85; speechSynthesis.speak(u);
+}
+function editReminder(id){ editingId=id; setView('add'); }
+
+// ---------- add / edit form ----------
+function viewForm(){
+  const r=editingId?findR(editingId):null;
+  return `<div class="section">
+    <h2 style="margin-top:0">${r?'Edit reminder':'Add a reminder'}</h2>
+    <label for="fTitle">1. What is it?</label>
+    <input id="fTitle" type="text" placeholder="e.g. Dentist, Dr. Smith" value="${esc(r?r.title:'')}">
+    <label for="fCat">Category</label>
+    <select id="fCat" onchange="formCategoryChanged()">${sortedCats().map(c=>`<option${r&&r.category===c?' selected':''}>${esc(c)}</option>`).join('')}</select>
+    <label>2. When?</label>
+    <div id="dobBox" style="display:none"><label for="fDob">Date of birth (if known)</label><input id="fDob" type="date" onchange="formDobChanged()" value="${esc(r&&r.dob?r.dob:'')}"></div>
+    <label for="fDate">Date</label>
+    <input id="fDate" type="date" value="${esc(r?r.date:todayStr())}">
+    <label for="fTime">Time (optional)</label>
+    <input id="fTime" type="time" value="${esc(r&&r.time?r.time:'')}">
+    <label for="fRep">How often?</label>
+    <select id="fRep" onchange="formRepeatChanged()">
+      <option value="0">One time</option>
+      <option value="1">Every month</option>
+      <option value="3">Every 3 months</option>
+      <option value="4">Every 4 months</option>
+      <option value="6">Every 6 months</option>
+      <option value="12">Every year</option>
+      <option value="custom">Other (enter months)</option>
+    </select>
+    <div id="customBox" style="display:none"><label for="fCustom">Repeat every how many months?</label><input id="fCustom" type="number" min="1" max="120" step="1"></div>
+    <label for="fNotes">3. Details (optional)</label>
+    <textarea id="fNotes" placeholder="Anything to remember">${esc(r&&r.notes?r.notes:'')}</textarea>
+    <div class="btnrow">
+      <button class="big primary" onclick="saveForm()">✓ Save</button>
+      <button class="big" onclick="setView('today')">Cancel</button>
+    </div>
+  </div>`;
+}
+function formInit(){
+  const r=editingId?findR(editingId):null;
+  if(r){
+    const std=[0,1,3,4,6,12];
+    if(std.includes(r.repeat)) $('fRep').value=String(r.repeat);
+    else { $('fRep').value='custom'; $('fCustom').value=r.repeat; }
+  }
+  formCategoryChanged();
+}
+function formCategoryChanged(){
+  const isB=$('fCat').value==='Birthdays';
+  $('dobBox').style.display=isB?'':'none';
+  $('fRep').disabled=isB;
+  if(isB) $('fRep').value='12';
+  formRepeatChanged();
+}
+function formRepeatChanged(){ $('customBox').style.display=($('fRep').value==='custom'&&!$('fRep').disabled)?'':'none'; }
+function formDobChanged(){ const dob=$('fDob').value; if(dob) $('fDate').value=nextBirthday(dob,todayStr()); }
+function saveForm(){
+  const title=$('fTitle').value.trim();
+  const cat=$('fCat').value;
+  const isB=cat==='Birthdays';
+  const dob=isB?$('fDob').value:'';
+  let date=$('fDate').value;
+  let repeat=isB?12:($('fRep').value==='custom'?parseInt($('fCustom').value,10):parseInt($('fRep').value,10))||0;
+  if(!title){ showToast('Please type what the reminder is for.'); $('fTitle').focus(); return; }
+  if(dob) date=nextBirthday(dob,todayStr());
+  if(!date){ showToast('Please choose a date.'); return; }
+  if(!isB&&$('fRep').value==='custom'&&(repeat<1||repeat>120)){ showToast('Please enter a repeat between 1 and 120 months.'); return; }
+  const rec={id:editingId||uid(),title,category:cat,date,time:$('fTime').value,repeat,dob,notes:$('fNotes').value.trim(),dismissedOn:'',snoozeUntil:''};
+  if(editingId){ const i=S.reminders.findIndex(x=>x.id===editingId); if(i>-1) S.reminders[i]=rec; }
+  else S.reminders.push(rec);
+  save(); editingId=null; setView('today'); showToast('Saved.');
+}
+
+// ---------- cards and views ----------
+function cardHtml(r,actions){
+  const diff=daysBetween(todayStr(),r.date);
+  const when = diff<0 ? `<span class="overdue">Overdue, was ${shortDate(r.date)}</span>`
+             : diff===0 ? `<span class="due">Today</span>`
+             : `<span class="meta">${longDate(r.date)}</span>`;
+  const age = r.dob ? ` · turns ${+r.date.slice(0,4)-+r.dob.slice(0,4)}` : '';
+  const btns = actions ? `<div class="btnrow">
+      <button class="big primary" onclick="markDone('${r.id}')">✓ Done</button>
+      <button class="big" onclick="dismiss('${r.id}')">Dismiss for today</button>
+      <button class="big" onclick="openSnooze('${r.id}')">⏰ Snooze</button>
+      <button class="big" onclick="readAloud('${r.id}')">🔊 Read aloud</button>
+    </div>` : '';
+  return `<div class="card">
+    <h3>${esc(r.title)}</h3>
+    <div>${when}${r.time?' <span class="meta">at '+fmtTime(r.time)+'</span>':''}</div>
+    <div class="meta">${esc(r.category)}${age}</div>
+    ${r.notes?`<div class="meta" style="white-space:pre-wrap;margin-top:6px">${esc(r.notes)}</div>`:''}
+    ${btns}
+  </div>`;
+}
+function viewToday(){
+  const all=dueToday(); const shown=all.filter(r=>!isHidden(r)); const hid=all.length-shown.length;
+  const tom=dueTomorrow();
+  let h='<h2 style="margin-top:0">Today</h2>';
+  h+= shown.length ? shown.map(r=>cardHtml(r,true)).join('') : '<div class="empty">Nothing for today. Enjoy your day!</div>';
+  if(hid) h+=`<div class="btnrow"><button class="big" onclick="unhideAll()">Show ${hid} hidden reminder${hid>1?'s':''}</button></div>`;
+  h+='<div class="sec-title">Tomorrow</div>';
+  h+= tom.length ? tom.map(r=>cardHtml(r,false)).join('') : '<div class="empty">Nothing tomorrow.</div>';
+  return h;
+}
+function viewComing(){
+  const list=[...S.reminders].sort(byDate);
+  let h='<h2 style="margin-top:0">Coming Up</h2>';
+  if(!list.length) return h+'<div class="empty">No reminders yet. Press Add below to make one.</div>';
+  let last='';
+  list.forEach(r=>{
+    const key=r.date.slice(0,7);
+    if(key!==last){ last=key; const d=parseYMD(r.date); h+=`<div class="sec-title">${MONTHS[d.getMonth()]} ${d.getFullYear()}</div>`; }
+    const age=r.dob?' · turns '+(+r.date.slice(0,4)-+r.dob.slice(0,4)):'';
+    h+=`<div class="card">
+      <h3>${esc(r.title)}</h3>
+      <div class="meta">${longDate(r.date)}${r.time?' at '+fmtTime(r.time):''}</div>
+      <div class="meta">${esc(r.category)} · ${repeatLabel(r.repeat)}${age}</div>
+      <div class="btnrow"><button class="big" onclick="editReminder('${r.id}')">✏️ Edit</button><button class="big warn" onclick="removeReminder('${r.id}')">🗑 Delete</button></div>
+    </div>`;
+  });
+  return h;
+}
+function viewBirthdays(){
+  const list=S.reminders.filter(r=>r.category==='Birthdays').sort(byDate);
+  let h='<h2 style="margin-top:0">Birthdays</h2>';
+  if(!list.length) return h+'<div class="empty">No birthdays saved yet.</div>';
+  const t=todayStr();
+  return h+list.map(r=>{
+    const days=daysBetween(t,r.date);
+    const when = days<0 ? 'Passed' : days===0 ? 'Today!' : days===1 ? 'Tomorrow' : `In ${days} days`;
+    const age = r.dob ? `Turns ${+r.date.slice(0,4)-+r.dob.slice(0,4)}` : '';
+    return `<div class="card">
+      <h3>🎂 ${esc(r.title)}</h3>
+      <div class="meta">${longDate(r.date)}</div>
+      <div><strong>${when}</strong>${age?' &nbsp;·&nbsp; '+age:''}</div>
+      ${r.notes?`<div class="meta" style="margin-top:6px;white-space:pre-wrap">${esc(r.notes)}</div>`:''}
+    </div>`;
+  }).join('');
+}
+function viewSettings(){
+  const cats=sortedCats();
+  return `<h2 style="margin-top:0">Categories</h2>
+    <div class="section">
+      ${cats.map((c,i)=>`<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <strong style="font-size:25px">${esc(c)}</strong>
+        <div class="btnrow" style="margin-top:0">
+          <button class="big" onclick="renameCat(${i})">Rename</button>
+          <button class="big warn" onclick="deleteCat(${i})">Delete</button>
+        </div></div>`).join('')}
+      <label for="newCat">Add a category</label>
+      <input id="newCat" type="text" placeholder="e.g. Pharmacy">
+      <div class="btnrow"><button class="big primary" onclick="addCat()">+ Add category</button></div>
+    </div>
+    <h2>Safety copy</h2>
+    <div class="section">
+      <div><strong>Last copy saved:</strong> ${S.lastCopy?esc(longDate(ymd(new Date(S.lastCopy)))):'Never'}</div>
+      <div class="meta" style="margin-top:8px">Save a copy now and then. If the reminders are ever lost, tap Load a copy to bring them back. After tapping Save a copy, choose Save to Files.</div>
+      <div class="btnrow">
+        <button class="big primary" onclick="saveCopy()">💾 Save a copy</button>
+        <button class="big" onclick="$('copyFile').click()">📂 Load a copy</button>
+      </div>
+    </div>
+    <div class="meta" style="text-align:center;margin:20px 0">Friendly Reminders · version 1.1</div>`;
+}
+function addCat(){
+  const n=$('newCat').value.trim(); if(!n) return;
+  if(S.categories.some(c=>c.toLowerCase()===n.toLowerCase())){ showToast('That category already exists.'); return; }
+  S.categories.push(n); save(); render(); showToast('Category added.');
+}
+function renameCat(i){
+  const old=sortedCats()[i];
+  const n=(prompt('New name for '+old+':',old)||'').trim();
+  if(!n||n===old) return;
+  if(S.categories.some(c=>c!==old&&c.toLowerCase()===n.toLowerCase())){ showToast('That name is already used.'); return; }
+  S.categories=S.categories.map(c=>c===old?n:c);
+  S.reminders.forEach(r=>{ if(r.category===old) r.category=n; });
+  save(); render(); showToast('Category renamed.');
+}
+function deleteCat(i){
+  const c=sortedCats()[i];
+  if(S.reminders.some(r=>r.category===c)){ showToast('Change or delete the reminders in "'+c+'" first.'); return; }
+  if(!confirm('Delete category "'+c+'"?')) return;
+  S.categories=S.categories.filter(x=>x!==c); save(); render();
+}
+
+// ---------- navigation and rendering ----------
+function setView(v){ view=v; if(v!=='add') editingId=editingId&&v==='add'?editingId:null; render(); window.scrollTo(0,0); }
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.v===view));
+  const m=$('main');
+  if(view==='today') m.innerHTML=viewToday();
+  else if(view==='coming') m.innerHTML=viewComing();
+  else if(view==='birthdays') m.innerHTML=viewBirthdays();
+  else if(view==='settings') m.innerHTML=viewSettings();
+  else if(view==='add'){ m.innerHTML=viewForm(); formInit(); }
+  updateDateLine();
+}
+function updateDateLine(){ const d=new Date(); $('dateLine').textContent=DAYS[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear(); }
+
+// ---------- pop-ups, chime, toast ----------
+function openModal(id){ $(id).classList.add('open'); }
+function closeModal(id){ $(id).classList.remove('open'); }
+function showToast(msg,label,fn){
+  $('toastMsg').textContent=msg;
+  const b=$('toastBtn');
+  if(label&&fn){ b.style.display=''; b.textContent=label; b.onclick=()=>{fn(); hideToast();}; }
+  else b.style.display='none';
+  $('toast').classList.add('open');
+  clearTimeout(toastTimer); toastTimer=setTimeout(hideToast,8000);
+}
+function hideToast(){ $('toast').classList.remove('open'); }
+function chime(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    const c=new AC();
+    [0,0.4].forEach((t,i)=>{
+      const o=c.createOscillator(), g=c.createGain();
+      o.frequency.value=i?1100:880; o.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(0.0001,c.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.4,c.currentTime+t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t+0.35);
+      o.start(c.currentTime+t); o.stop(c.currentTime+t+0.36);
+    });
+  }catch(e){}
+}
+function greeting(){ const h=new Date().getHours(); return h<12?'Good morning!':h<18?'Good afternoon!':'Good evening!'; }
+function launchCheck(){
+  lastLaunch=Date.now();
+  const items=dueToday().filter(r=>!isHidden(r));
+  const tom=dueTomorrow();
+  if(!items.length&&!tom.length) return;
+  $('launchHead').textContent=greeting();
+  const line=(r,when,cls)=>`<div class="card"><h3>${esc(r.title)}</h3><div class="meta"><span class="${cls}">${when}</span>${r.time?' · '+fmtTime(r.time):''} · ${esc(r.category)}</div></div>`;
+  $('launchList').innerHTML=items.map(r=>{
+    const diff=daysBetween(todayStr(),r.date);
+    return line(r,diff<0?'Overdue':'Today',diff<0?'overdue':'due');
+  }).join('')+(tom.length?'<div class="sec-title" style="margin-top:8px">Coming tomorrow</div>'+tom.map(r=>line(r,'Tomorrow','due')).join(''):'');
+  openModal('launchModal');
+  chime();
+}
+
+// ---------- start ----------
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+setInterval(()=>{ updateDateLine(); if(view==='today') render(); },60000);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible') return;
+  updateDateLine(); if(view==='today') render();
+  if(Date.now()-lastLaunch>3*3600000 && !document.querySelector('.modal.open')) launchCheck();
+});
+load();
+render();
+launchCheck();
+</script>
+</body>
+</html>
