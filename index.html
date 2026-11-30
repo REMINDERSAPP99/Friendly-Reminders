@@ -17,8 +17,9 @@ header{background:var(--blue);color:#fff;padding:18px 20px 16px;text-align:cente
 header h1{margin:0;font-size:32px}
 #dateLine{font-size:24px;margin-top:6px;font-weight:600}
 main{padding:12px 16px 170px;max-width:900px;margin:0 auto}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--blue);display:flex;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;min-height:70px;font-size:21px;font-weight:700;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:14px;cursor:pointer;font-family:inherit}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--blue);display:flex;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1 1 0;min-width:0;min-height:72px;font-size:20px;line-height:1.15;font-weight:700;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:12px;cursor:pointer;font-family:inherit;padding:4px 1px}
+@media(min-width:1000px){nav button{font-size:22px}}
 nav button.on{background:var(--blue);color:#fff}
 h2{font-size:30px;margin:20px 0 12px}
 .sec-title{font-size:26px;font-weight:700;color:var(--blue);margin:24px 0 8px}
@@ -51,9 +52,11 @@ select:disabled{background:#eee}
 <main id="main"></main>
 
 <nav>
+  <button data-v="coming">All</button>
   <button data-v="today">Today</button>
-  <button data-v="coming">Coming Up</button>
-  <button data-v="birthdays">Birthdays</button>
+  <button data-v="appointments">Appts</button>
+  <button data-v="medication">Meds</button>
+  <button data-v="birthdays">Bdays</button>
   <button data-v="add">Add</button>
   <button data-v="settings">Settings</button>
 </nav>
@@ -83,7 +86,10 @@ select:disabled{background:#eee}
 <script>
 const $=id=>document.getElementById(id);
 const KEY='friendlyReminders.v1';
-let S={reminders:[],categories:['Appointments','Birthdays','Maintenance','Medication'],lastCopy:''};
+const DEF_TABS={appointments:'Appointments',medication:'Medication',birthdays:'Birthdays'};
+let S={reminders:[],categories:['Appointments','Birthdays','Maintenance','Medication'],lastCopy:'',tabCats:{...DEF_TABS}};
+const tc=k=>S.tabCats[k];
+const cleanTabs=t=>{const o={...DEF_TABS}; if(t&&typeof t==='object') Object.keys(DEF_TABS).forEach(k=>{ if(typeof t[k]==='string'&&t[k].trim()) o[k]=t[k]; }); return o;};
 let lastLaunch=0;
 let view='today', editingId=null, snoozeId=null, lastDeleted=null, toastTimer=null;
 
@@ -112,18 +118,18 @@ const findR=id=>S.reminders.find(x=>x.id===id);
 function load(){
   try{
     const raw=localStorage.getItem(KEY);
-    if(raw){const d=JSON.parse(raw); if(Array.isArray(d.reminders))S.reminders=d.reminders; if(Array.isArray(d.categories)&&d.categories.length)S.categories=d.categories; if(typeof d.lastCopy==='string')S.lastCopy=d.lastCopy;}
+    if(raw){const d=JSON.parse(raw); if(Array.isArray(d.reminders))S.reminders=d.reminders; if(Array.isArray(d.categories)&&d.categories.length)S.categories=d.categories; if(typeof d.lastCopy==='string')S.lastCopy=d.lastCopy; S.tabCats=cleanTabs(d.tabCats);}
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem(KEY,JSON.stringify({reminders:S.reminders,categories:S.categories,lastCopy:S.lastCopy})); }
+  try{ localStorage.setItem(KEY,JSON.stringify({reminders:S.reminders,categories:S.categories,lastCopy:S.lastCopy,tabCats:S.tabCats})); }
   catch(e){ showToast('Could not save on this device. Please check Safari settings.'); }
 }
 
 // ---------- safety copy (save / load a file) ----------
 function markCopySaved(){ S.lastCopy=new Date().toISOString(); save(); if(view==='settings') render(); showToast('Copy saved.'); }
 async function saveCopy(){
-  const data={app:'FriendlyReminders',version:1,saved:new Date().toISOString(),reminders:S.reminders,categories:S.categories};
+  const data={app:'FriendlyReminders',version:1,saved:new Date().toISOString(),reminders:S.reminders,categories:S.categories,tabCats:S.tabCats};
   const text=JSON.stringify(data,null,2);
   const name='Friendly_Reminders_copy_'+todayStr()+'.json';
   try{
@@ -148,12 +154,12 @@ function loadCopyText(text){
   if(!good){ alert('That file is not a Friendly Reminders copy, so nothing was changed.'); return; }
   const n=d.reminders.length, word=n===1?' reminder':' reminders';
   if(!confirm('Replace everything on this device with the copy?\n\nThe copy has '+n+word+'. What is here now will be replaced.')) return;
-  const prev={reminders:S.reminders,categories:S.categories};
+  const prev={reminders:S.reminders,categories:S.categories,tabCats:S.tabCats};
   const cats=d.categories.filter(c=>typeof c==='string'&&c.trim());
-  S.reminders=d.reminders; S.categories=cats.length?cats:prev.categories;
+  S.reminders=d.reminders; S.categories=cats.length?cats:prev.categories; S.tabCats=cleanTabs(d.tabCats);
   S.reminders.forEach(r=>{ if(r.category&&!S.categories.includes(r.category)) S.categories.push(r.category); });
   save(); render();
-  showToast('Copy loaded: '+n+word+'.','Undo',()=>{ S.reminders=prev.reminders; S.categories=prev.categories; save(); render(); });
+  showToast('Copy loaded: '+n+word+'.','Undo',()=>{ S.reminders=prev.reminders; S.categories=prev.categories; S.tabCats=prev.tabCats; save(); render(); });
 }
 $('copyFile').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f) return;
@@ -172,7 +178,7 @@ const dueTomorrow=()=>{const t=addDays(todayStr(),1);return S.reminders.filter(r
 function nextDate(r){
   const t=todayStr();
   if(r.dob) return nextBirthday(r.dob,addDays(t,2));
-  if(r.category==='Birthdays'){ let nd=r.date; do{nd=addMonths(nd,12);}while(daysBetween(t,nd)<=1); return nd; }
+  if(r.category===tc('birthdays')){ let nd=r.date; do{nd=addMonths(nd,12);}while(daysBetween(t,nd)<=1); return nd; }
   return addMonths(t,r.repeat);
 }
 
@@ -251,7 +257,7 @@ function formInit(){
   formCategoryChanged();
 }
 function formCategoryChanged(){
-  const isB=$('fCat').value==='Birthdays';
+  const isB=$('fCat').value===tc('birthdays');
   $('dobBox').style.display=isB?'':'none';
   $('fRep').disabled=isB;
   if(isB) $('fRep').value='12';
@@ -262,7 +268,7 @@ function formDobChanged(){ const dob=$('fDob').value; if(dob) $('fDate').value=n
 function saveForm(){
   const title=$('fTitle').value.trim();
   const cat=$('fCat').value;
-  const isB=cat==='Birthdays';
+  const isB=cat===tc('birthdays');
   const dob=isB?$('fDob').value:'';
   let date=$('fDate').value;
   let repeat=isB?12:($('fRep').value==='custom'?parseInt($('fCustom').value,10):parseInt($('fRep').value,10))||0;
@@ -307,14 +313,14 @@ function viewToday(){
   h+= tom.length ? tom.map(r=>cardHtml(r,false)).join('') : '<div class="empty">Nothing tomorrow.</div>';
   return h;
 }
-function viewComing(){
-  const list=[...S.reminders].sort(byDate);
-  let h='<h2 style="margin-top:0">Coming Up</h2>';
-  if(!list.length) return h+'<div class="empty">No reminders yet. Press Add below to make one.</div>';
+function viewComing(cat,title,none){
+  const list=[...S.reminders].filter(r=>!cat||r.category===cat).sort((a,b)=>cat?byDate(a,b):(a.category.localeCompare(b.category,undefined,{sensitivity:'base'})||byDate(a,b)));
+  let h='<h2 style="margin-top:0">'+(title||'All Reminders')+'</h2>';
+  if(!list.length) return h+'<div class="empty">'+(none||'No reminders yet. Press Add below to make one.')+'</div>';
   let last='';
   list.forEach(r=>{
-    const key=r.date.slice(0,7);
-    if(key!==last){ last=key; const d=parseYMD(r.date); h+=`<div class="sec-title">${MONTHS[d.getMonth()]} ${d.getFullYear()}</div>`; }
+    const key=cat?r.date.slice(0,7):r.category;
+    if(key!==last){ last=key; if(cat){ const d=parseYMD(r.date); h+=`<div class="sec-title">${MONTHS[d.getMonth()]} ${d.getFullYear()}</div>`; } else h+=`<div class="sec-title">${esc(r.category)}</div>`; }
     const age=r.dob?' · turns '+(+r.date.slice(0,4)-+r.dob.slice(0,4)):'';
     h+=`<div class="card">
       <h3>${esc(r.title)}</h3>
@@ -326,7 +332,7 @@ function viewComing(){
   return h;
 }
 function viewBirthdays(){
-  const list=S.reminders.filter(r=>r.category==='Birthdays').sort(byDate);
+  const list=S.reminders.filter(r=>r.category===tc('birthdays')).sort(byDate);
   let h='<h2 style="margin-top:0">Birthdays</h2>';
   if(!list.length) return h+'<div class="empty">No birthdays saved yet.</div>';
   const t=todayStr();
@@ -365,7 +371,7 @@ function viewSettings(){
         <button class="big" onclick="$('copyFile').click()">📂 Load a copy</button>
       </div>
     </div>
-    <div class="meta" style="text-align:center;margin:20px 0">Friendly Reminders · version 1.1</div>`;
+    <div class="meta" style="text-align:center;margin:20px 0">Friendly Reminders · version 1.4</div>`;
 }
 function addCat(){
   const n=$('newCat').value.trim(); if(!n) return;
@@ -378,6 +384,7 @@ function renameCat(i){
   if(!n||n===old) return;
   if(S.categories.some(c=>c!==old&&c.toLowerCase()===n.toLowerCase())){ showToast('That name is already used.'); return; }
   S.categories=S.categories.map(c=>c===old?n:c);
+  Object.keys(S.tabCats).forEach(k=>{ if(S.tabCats[k]===old) S.tabCats[k]=n; });
   S.reminders.forEach(r=>{ if(r.category===old) r.category=n; });
   save(); render(); showToast('Category renamed.');
 }
@@ -395,6 +402,8 @@ function render(){
   const m=$('main');
   if(view==='today') m.innerHTML=viewToday();
   else if(view==='coming') m.innerHTML=viewComing();
+  else if(view==='appointments') m.innerHTML=viewComing(tc('appointments'),tc('appointments'),'Nothing in this list yet. Press Add below to make one.');
+  else if(view==='medication') m.innerHTML=viewComing(tc('medication'),tc('medication'),'Nothing in this list yet. Press Add below to make one.');
   else if(view==='birthdays') m.innerHTML=viewBirthdays();
   else if(view==='settings') m.innerHTML=viewSettings();
   else if(view==='add'){ m.innerHTML=viewForm(); formInit(); }
